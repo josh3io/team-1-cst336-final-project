@@ -29,7 +29,7 @@ app.get('/', (req,res) => {
     res.redirect('/dashboard');
     return;
   }
-  res.render('login', {"loginFailed":false, "message": ""});
+  res.render('login', {"loginFailed":false, "message": "", data:{}});
 });
 
 app.get('/register', (req,res) => {
