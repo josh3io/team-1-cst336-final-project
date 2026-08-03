@@ -13,11 +13,13 @@
             <label class="form-label" for="password">Password:</label>
             <input type="password" name="password" id="password"><br>
           </div>
-          <%- if loginFailed %>
+          <% if (loginFailed) { %>
             <div class="text-danger d-none">Error logging in. Check username and password</div>
-          <%- } %>
+          <% } %>
           <button class="btn btn-primary">Login</button>
         </form>
+          <br>
+        <button class="btn btn-primary">Register</button>
       </div>
     </div>
   </div>
