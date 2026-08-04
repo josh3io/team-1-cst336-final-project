@@ -7,5 +7,26 @@
     "express-session": "^1.19.0",
     "mysql2": "^3.23.2"
   },
-  "type": "module"
+  "type": "module",
+  "name": "finalproject",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josh3io/team-1-cst336-final-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/josh3io/team-1-cst336-final-project/issues"
+  },
+  "homepage": "https://github.com/josh3io/team-1-cst336-final-project#readme"
 }
