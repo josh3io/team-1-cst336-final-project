@@ -3,7 +3,7 @@ import session from 'express-session';
 import bcrypt from 'bcrypt';
 import dotenv from 'dotenv';
 
-import { 
+import {
   getUserByUsernameOrEmail,
   insertUser
 } from './lib/db.js';
@@ -22,21 +22,21 @@ app.use(session({
 }));
 
 //for Express to get values using POST method
-app.use(express.urlencoded({extended:true}));
+app.use(express.urlencoded({ extended: true }));
 
-app.get('/', (req,res) => {
+app.get('/', (req, res) => {
   if (req.session.authenticated) {
     res.redirect('/dashboard');
     return;
   }
-  res.render('login', {"loginFailed":false, "message": "", data:{}});
+  res.render('login', { "loginFailed": false, "message": "", data: {} });
 });
 
-app.get('/register', (req,res) => {
-  res.render('register', {"failed":false});
+app.get('/register', (req, res) => {
+  res.render('register', { "failed": false, "data": {} });
 });
 
-app.post('/register', async (req,res) => {
+app.post('/register', async (req, res) => {
   let failed = false;
   if (req.body.password != req.body.passwordConfirm) {
     failed = true
@@ -46,7 +46,7 @@ app.post('/register', async (req,res) => {
   }
 
   if (failed) {
-    res.render('register', {failed});
+    res.render('register', { failed });
     return;
   }
 
@@ -56,24 +56,24 @@ app.post('/register', async (req,res) => {
   let params = { ...req.body, passwordHash }
   let dbResponse = await insertUser(params);
   if (dbResponse.id > 0) {
-    res.render('login', {loginFailed:false, "message": "Thank you for registering. please login!"})
+    res.render('login', { loginFailed: false, "message": "Thank you for registering. please login!" })
   } else {
-    res.render('register', {"failed":true, data: req.body})
+    res.render('register', { "failed": true, data: req.body })
   }
 });
 
-app.get('/terms', (req,res) => {
+app.get('/terms', (req, res) => {
   res.render('terms');
 });
 
-app.post('/login', async (req,res) => {
-  const user = await getUserByUsernameOrEmail({"usernameOrEmail":req.body.username});
+app.post('/login', async (req, res) => {
+  const user = await getUserByUsernameOrEmail({ "usernameOrEmail": req.body.username });
   if (!user) {
-    res.render('/login',{"loginFailed":true, message:"", data:req.body});
+    res.render('/login', { "loginFailed": true, message: "", data: req.body });
     return;
   }
 
-  console.log(user,'compare '+req.body.password+' and '+user.passwordHash);
+  console.log(user, 'compare ' + req.body.password + ' and ' + user.passwordHash);
   let match = await bcrypt.compare(req.body.password, user.passwordHash);
   if (match) {
     if (req.body.remember) {
@@ -81,15 +81,15 @@ app.post('/login', async (req,res) => {
     }
     res.redirect('/dashboard');
   } else {
-    res.render('login',{"loginFailed":true, message:"", data:req.body});
+    res.render('login', { "loginFailed": true, message: "", data: req.body });
   }
 });
 
-app.get('/dashboard', async (req,res) => {
+app.get('/dashboard', async (req, res) => {
   res.render('dashboard')
 });
 
 
-app.listen(3000, ()=>{
+app.listen(3000, () => {
   console.log("Express server running")
 })
