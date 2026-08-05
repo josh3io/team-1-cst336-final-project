@@ -1,0 +1,221 @@
+/* Budget Tracker - Login and Register Pages */
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #14213d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Login/Register main section */
+.vh-80 {
+  min-height: 78vh;
+  padding: 30px 0;
+}
+
+/* Left side */
+.vh-80 > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Budget Tracker logo text */
+.vh-80 > div:first-child .text-center:first-child {
+  position: relative;
+  margin-bottom: 25px;
+  padding-left: 48px;
+  max-width: 190px;
+  color: #14213d;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* Small wallet-style logo */
+.vh-80 > div:first-child .text-center:first-child::before {
+  content: "$";
+  position: absolute;
+  left: 0;
+  top: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #45c47c, #23985b);
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Temporary illustration area */
+.vh-80 > div:first-child .text-center:last-child {
+  position: relative;
+  width: 280px;
+  height: 230px;
+  overflow: hidden;
+  border: 1px solid #e4e9f1;
+  border-radius: 18px;
+  background:
+    linear-gradient(to top, rgba(87, 64, 240, 0.08), transparent),
+    #f8faff;
+  color: transparent;
+}
+
+/* Simple chart illustration */
+.vh-80 > div:first-child .text-center:last-child::before {
+  content: "▂  ▅  ▃  ▇";
+  position: absolute;
+  left: 38px;
+  top: 62px;
+  width: 205px;
+  padding: 35px 15px 20px;
+  border: 8px solid #183153;
+  border-radius: 10px;
+  background-color: white;
+  color: #6048ed;
+  font-size: 43px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  box-shadow: 0 12px 25px rgba(20, 33, 61, 0.12);
+}
+
+/* Right form column */
+.vh-80 > div:last-child {
+  max-width: 540px;
+  margin: auto;
+  padding: 20px 32px 30px;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 28px rgba(20, 33, 61, 0.07);
+}
+
+/* Page titles */
+.vh-80 h1 {
+  margin-bottom: 6px;
+  color: #14213d;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.vh-80 .p-2.text-center {
+  color: #667085;
+  font-size: 14px;
+}
+
+/* Remove Bootstrap's inner card appearance */
+.vh-80 .card {
+  border: none;
+  background-color: transparent;
+  box-shadow: none !important;
+}
+
+/* Labels */
+.vh-80 .form-label {
+  margin-bottom: 7px;
+  color: #182230;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Text and password fields */
+.vh-80 input[type="text"],
+.vh-80 input[type="email"],
+.vh-80 input[type="password"] {
+  height: 43px;
+  padding: 9px 12px;
+  border: 1px solid #d7dce5;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #14213d;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vh-80 input[type="text"]:focus,
+.vh-80 input[type="email"]:focus,
+.vh-80 input[type="password"]:focus {
+  border-color: #6048ed;
+  box-shadow: 0 0 0 3px rgba(96, 72, 237, 0.12);
+}
+
+/* Placeholder */
+.vh-80 input::placeholder {
+  color: #98a2b3;
+}
+
+/* Checkboxes */
+.vh-80 input[type="checkbox"] {
+  accent-color: #6048ed;
+}
+
+/* Links */
+.vh-80 a {
+  color: #5338e8;
+  text-decoration: none;
+}
+
+.vh-80 a:hover {
+  color: #3922b9;
+  text-decoration: underline;
+}
+
+/* Login/Register buttons */
+.vh-80 .btn-primary {
+  min-height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #5638e8, #6747ef);
+  color: #ffffff;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vh-80 .btn-primary:hover {
+  background: linear-gradient(90deg, #4930cf, #5939dc);
+  box-shadow: 0 5px 15px rgba(86, 56, 232, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Error messages */
+.vh-80 .text-danger {
+  margin: 12px 0;
+  color: #e53935 !important;
+  font-size: 13px;
+}
+
+/* Footer */
+footer {
+  background-color: #ffffff;
+  font-size: 14px;
+}
+
+/* Responsive layout */
+@media (max-width: 767px) {
+  .vh-80 {
+    min-height: auto;
+    padding: 20px 12px;
+  }
+
+  .vh-80 > div:first-child {
+    margin-bottom: 25px;
+  }
+
+  .vh-80 > div:first-child .text-center:last-child {
+    display: none;
+  }
+
+  .vh-80 > div:last-child {
+    width: calc(100% - 24px);
+    padding: 18px;
+  }
+
+  .vh-80 h1 {
+    font-size: 26px;
+  }
+}
