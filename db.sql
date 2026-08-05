@@ -1,5 +1,8 @@
-
+DROP TABLE IF EXISTS team1_budgets;
+DROP TABLE IF EXISTS team1_transactions;
+DROP TABLE IF EXISTS team1_categories;
 DROP TABLE IF EXISTS `team1_users`;
+
 CREATE TABLE `team1_users` (
   userId mediumint(9) NOT NULL AUTO_INCREMENT,
   username varchar(200) NOT NULL,
@@ -12,6 +15,17 @@ CREATE TABLE `team1_users` (
   CONSTRAINT u_username UNIQUE (username),
   CONSTRAINT u_email UNIQUE (email)
  );
+
+CREATE TABLE team1_categories (
+    categoryId MEDIUMINT NOT NULL AUTO_INCREMENT,
+    userId MEDIUMINT NOT NULL,
+    categoryName VARCHAR(100) NOT NULL,
+    categoryType ENUM('Income','Expense') NOT NULL,
+    spendingLimit DECIMAL(10,2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (categoryId),
+    FOREIGN KEY (userId) REFERENCES team1_users(userId)
+);
 
 DROP TABLE IF EXISTS team1_transactions;
 CREATE TABLE team1_transactions (
@@ -38,4 +52,5 @@ CREATE TABLE team1_budgets (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (budgetId),
     FOREIGN KEY (userId) REFERENCES team1_users(userId)
+)
 );

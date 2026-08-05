@@ -1,0 +1,238 @@
+<%- include("partials/header.ejs") %>
+
+<div class="container mb-4">
+  <div class="row vh-80 align-items-center">
+
+    <div class="col-3">
+      <%- include('partials/sidenav') %>
+    </div>
+
+    <div class="col-9">
+
+      <div class="p-2">
+        <h1>Categories</h1>
+        <p>Manage your income and expense categories.</p>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-danger">
+          <%= error %>
+        </div>
+      <% } %>
+
+
+      <div class="card shadow-sm p-4 mb-4">
+
+        <h3>
+          <%= editingCategory ? 'Edit Category' : 'Add Category' %>
+        </h3>
+
+        <form
+          action="<%= editingCategory
+            ? '/categories/' + editingCategory.categoryId + '/edit'
+            : '/categories' %>"
+          method="POST"
+        >
+
+          <div class="mb-3">
+            <label class="form-label" for="categoryName">
+              Category Name
+            </label>
+
+            <input
+              class="form-control"
+              type="text"
+              id="categoryName"
+              name="categoryName"
+              value="<%= editingCategory ? editingCategory.categoryName : '' %>"
+              placeholder="Example: Food"
+              required
+            >
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label" for="categoryType">
+              Category Type
+            </label>
+
+            <select
+              class="form-select"
+              id="categoryType"
+              name="categoryType"
+              required
+            >
+
+              <option
+                value="Expense"
+                <%= !editingCategory ||
+                    editingCategory.categoryType === 'Expense'
+                    ? 'selected'
+                    : '' %>
+              >
+                Expense
+              </option>
+
+              <option
+                value="Income"
+                <%= editingCategory &&
+                    editingCategory.categoryType === 'Income'
+                    ? 'selected'
+                    : '' %>
+              >
+                Income
+              </option>
+
+            </select>
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label" for="spendingLimit">
+              Spending Limit
+            </label>
+
+            <input
+              class="form-control"
+              type="number"
+              id="spendingLimit"
+              name="spendingLimit"
+              step="0.01"
+              min="0"
+              value="<%= editingCategory &&
+                        editingCategory.spendingLimit !== null
+                        ? editingCategory.spendingLimit
+                        : '' %>"
+              placeholder="Optional"
+            >
+          </div>
+
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+          >
+            <%= editingCategory ? 'Update Category' : 'Add Category' %>
+          </button>
+
+
+          <% if (editingCategory) { %>
+
+            <a
+              href="/categories"
+              class="btn btn-secondary"
+            >
+              Cancel
+            </a>
+
+          <% } %>
+
+        </form>
+
+      </div>
+
+
+      <div class="card shadow-sm p-4">
+
+        <h3>My Categories</h3>
+
+        <div class="table-responsive">
+
+          <table class="table">
+
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Spending Limit</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <% if (categories.length === 0) { %>
+
+                <tr>
+                  <td colspan="4" class="text-center">
+                    No categories added yet.
+                  </td>
+                </tr>
+
+              <% } %>
+
+
+              <% categories.forEach((category) => { %>
+
+                <tr>
+
+                  <td>
+                    <%= category.categoryName %>
+                  </td>
+
+                  <td>
+                    <%= category.categoryType %>
+                  </td>
+
+                  <td>
+
+                    <% if (category.spendingLimit !== null) { %>
+
+                      $<%= Number(category.spendingLimit).toFixed(2) %>
+
+                    <% } else { %>
+
+                      No Limit
+
+                    <% } %>
+
+                  </td>
+
+                  <td>
+
+                    <a
+                      href="/categories/<%= category.categoryId %>/edit"
+                      class="btn btn-sm btn-primary"
+                    >
+                      Edit
+                    </a>
+
+
+                    <form
+                      action="/categories/<%= category.categoryId %>/delete"
+                      method="POST"
+                      style="display:inline;"
+                    >
+
+                      <button
+                        type="submit"
+                        class="btn btn-sm btn-danger"
+                      >
+                        Delete
+                      </button>
+
+                    </form>
+
+                  </td>
+
+                </tr>
+
+              <% }); %>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
+
+</body>
+</html>

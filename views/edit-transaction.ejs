@@ -1,0 +1,170 @@
+<%- include("partials/header.ejs") %>
+
+<div class="container mb-4">
+  <div class="row vh-80 align-items-center">
+
+    <div class="col-3">
+      <%- include('partials/sidenav') %>
+    </div>
+
+    <div class="col-9">
+
+      <div class="p-2">
+        <h1>Edit Transaction</h1>
+        <p>Update the transaction information below.</p>
+      </div>
+
+      <div class="card shadow-sm p-4">
+
+        <% if (error) { %>
+          <div class="alert alert-danger">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <form
+          action="/transactions/<%= transaction.transactionId %>/edit"
+          method="POST"
+        >
+
+          <div class="mb-3">
+            <label class="form-label" for="transactionType">
+              Transaction Type
+            </label>
+
+            <select
+              class="form-select"
+              id="transactionType"
+              name="transactionType"
+              required
+            >
+              <option
+                value="Income"
+                <%= transaction.transactionType === 'Income' ? 'selected' : '' %>
+              >
+                Income
+              </option>
+
+              <option
+                value="Expense"
+                <%= transaction.transactionType === 'Expense' ? 'selected' : '' %>
+              >
+                Expense
+              </option>
+            </select>
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label" for="category">
+              Category
+            </label>
+
+            <select
+              class="form-select"
+              id="category"
+              name="category"
+              required
+            >
+
+              <% if (categories.length === 0) { %>
+                <option value="<%= transaction.category %>">
+                  <%= transaction.category %>
+                </option>
+              <% } %>
+
+              <% categories.forEach((category) => { %>
+
+                <option
+                  value="<%= category.categoryName %>"
+                  <%= transaction.category === category.categoryName ? 'selected' : '' %>
+                >
+                  <%= category.categoryName %>
+                </option>
+
+              <% }); %>
+
+            </select>
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label" for="amount">
+              Amount
+            </label>
+
+            <input
+              class="form-control"
+              type="number"
+              id="amount"
+              name="amount"
+              step="0.01"
+              min="0.01"
+              value="<%= transaction.amount %>"
+              required
+            >
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label" for="description">
+              Description
+            </label>
+
+            <input
+              class="form-control"
+              type="text"
+              id="description"
+              name="description"
+              value="<%= transaction.description || '' %>"
+            >
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label" for="transactionDate">
+              Transaction Date
+            </label>
+
+            <input
+              class="form-control"
+              type="date"
+              id="transactionDate"
+              name="transactionDate"
+              value="<%= transaction.transactionDate %>"
+              required
+            >
+          </div>
+
+
+          <div class="text-end">
+
+            <a
+              href="/transactions"
+              class="btn btn-secondary"
+            >
+              Cancel
+            </a>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+            >
+              Update Transaction
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
+
+</body>
+</html>
