@@ -7,6 +7,7 @@ import {
   getUserByUsernameOrEmail,
   insertUser,
   getTransactionById,
+  getTransactionsById,
   updateTransaction,
   deleteTransaction,
   getCategoriesByUser,
@@ -147,7 +148,7 @@ app.post('/login', async (req, res) => {
     // Save userId so transactions and categories
     // belong to the correct user
     req.session.userId = user.userId;
-
+    // TODO: Suggestion? regardless if remember me check a user should be authed till logged out? - Chris
     if (req.body.remember) {
       req.session.authenticated = true;
     }
@@ -168,6 +169,19 @@ app.post('/login', async (req, res) => {
 app.get('/dashboard', async (req, res) => {
   res.render('dashboard');
 });
+
+// Chris - get "/transactions" routeapp.get("/transactions", requireUser, async (req, res) => {
+app.get("/transactions", requireUser, async (req, res) => {
+
+  const transactions = await getTransactionsById(req.session.userId);
+
+  res.render("transactions", {
+    transactions
+  });
+
+});
+
+// TODO: transaction add route - chris
 
 
 // Ryan - UPDATE TRANSACTION
@@ -393,7 +407,7 @@ app.listen(3000, () => {
 });
 
 // Chris: Logout route
-app.get("/logout", (req, res) => {
+app.get("/logout", async (req, res) => {
   if (req.session.authenticated === true) {
     req.session.authenticated = false;
     req.session.destroy();
