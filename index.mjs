@@ -391,3 +391,12 @@ app.post('/categories/:id/delete', requireUser, async (req, res) => {
 app.listen(3000, () => {
   console.log("Express server running");
 });
+
+// Chris: Logout route
+app.get("/logout", (req, res) => {
+  if (req.session.authenticated === true) {
+    req.session.authenticated = false;
+    req.session.destroy();
+  }
+  res.redirect("/");
+});

@@ -144,5 +144,5 @@ vite.config.ts.timestamp-*
 
 *.sw*
 
-./package-lock.json
-./package.json
+.package-lock.json
+.package.json
