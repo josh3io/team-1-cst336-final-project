@@ -9,6 +9,7 @@ import {
   getTransactionById,
   getTransactionsById,
   insertTransaction,
+  getTransactionTotalsByYearMonth,
   updateTransaction,
   deleteTransaction,
   getCategoriesByUser,
@@ -47,16 +48,27 @@ const requireUser = (req, res, next) => {
 
 
 app.get('/', (req, res) => {
-  if (req.session.authenticated) {
-    res.redirect('/dashboard');
+  if (!req.session.authenticated) {
+    res.render('login', {
+      "loginFailed": false,
+      "message": "",
+      data: {}
+    });
     return;
   }
 
-  res.render('login', {
-    "loginFailed": false,
-    "message": "",
-    data: {}
-  });
+  res.redirect('/dashboard');
+});
+
+app.get('/transactionTotalsByMonth', requireUser, async (req,res) => {
+  if (!req.query.year || !req.query.month) {
+    res.status(400);
+    res.send({"error": "missing year or month"});
+    return;
+  }
+
+  let transactions = await getTransactionTotalsByYearMonth(req.session.userId, req.query.year, req.query.month, req.query.group);
+  res.send({transactions});
 });
 
 
@@ -149,9 +161,9 @@ app.post('/login', async (req, res) => {
     // Save userId so transactions and categories
     // belong to the correct user
     req.session.userId = user.userId;
-    // TODO: Suggestion? regardless if remember me check a user should be authed till logged out? - Chris
+    req.session.authenticated = true;
+
     if (req.body.remember) {
-      req.session.authenticated = true;
     }
 
     res.redirect('/dashboard');
@@ -167,7 +179,7 @@ app.post('/login', async (req, res) => {
 });
 
 
-app.get('/dashboard', async (req, res) => {
+app.get('/dashboard', requireUser, async (req, res) => {
   res.render('dashboard');
 });
 
@@ -375,7 +387,7 @@ app.get('/transactions/:id/edit', requireUser, async (req, res) => {
   });
 });
 
-app.get('/monthly', async (req,res) => {
+app.get('/monthly', requireUser, async (req,res) => {
   res.render('monthly')
 });
 
