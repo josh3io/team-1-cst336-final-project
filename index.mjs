@@ -8,6 +8,7 @@ import {
   insertUser,
   getTransactionById,
   getTransactionsById,
+  insertTransaction,
   updateTransaction,
   deleteTransaction,
   getCategoriesByUser,
@@ -181,8 +182,174 @@ app.get("/transactions", requireUser, async (req, res) => {
 
 });
 
-// TODO: transaction add route - chris
+// Chris - display add transaction form
+app.get('/transactions/add', requireUser, async (req, res) => {
+  try {
+    const categories = await getCategoriesByUser(
+      req.session.userId
+    );
 
+    return res.render('add-transaction', {
+      categories,
+      error: '',
+      data: {}
+    });
+  } catch (error) {
+    console.error('Error loading add transaction page:', error);
+
+    return res.status(500).send(
+      'Unable to load the add transaction page.'
+    );
+  }
+});
+
+// Chris - Settings route GET
+app.get('/settings', requireUser, async (req, res) => {
+
+  try {
+
+    const categories = await getCategoriesByUser(
+      req.session.userId
+    );
+
+    return res.render('settings', {
+      categories,
+      error: ''
+    });
+
+  } catch (error) {
+
+    console.error(
+      'Error loading settings:',
+      error
+    );
+
+    return res.status(500).send(
+      'Unable to load settings.'
+    );
+
+  }
+
+});
+
+// Chris - Settings route POST
+app.post(
+  '/settings/categories/add',
+  requireUser,
+  async (req, res) => {
+
+    const {
+      categoryName,
+      categoryType,
+      spendingLimit
+    } = req.body;
+
+
+    if (!categoryName || !categoryType) {
+
+      const categories = await getCategoriesByUser(
+        req.session.userId
+      );
+
+      return res.render('settings', {
+        categories,
+        error: 'Category name and type are required.'
+      });
+
+    }
+
+
+    try {
+
+      await insertCategory({
+        userId: req.session.userId,
+        categoryName,
+        categoryType,
+        spendingLimit:
+          spendingLimit === ''
+            ? null
+            : spendingLimit
+      });
+
+
+      return res.redirect('/settings');
+
+
+    } catch (error) {
+
+      console.error(
+        'Error adding category:',
+        error
+      );
+
+
+      const categories = await getCategoriesByUser(
+        req.session.userId
+      );
+
+
+      return res.render('settings', {
+        categories,
+        error: 'Unable to add category.'
+      });
+
+    }
+
+  }
+);
+
+// Chris - add transaction
+app.post('/transactions/add', requireUser, async (req, res) => {
+  const {
+    transactionType,
+    category,
+    amount,
+    description,
+    transactionDate
+  } = req.body;
+
+  if (
+    !transactionType ||
+    !category ||
+    !amount ||
+    !transactionDate
+  ) {
+    const categories = await getCategoriesByUser(
+      req.session.userId
+    );
+
+    return res.render('add-transaction', {
+      categories,
+      error: 'Please complete all required fields.',
+      data: req.body
+    });
+  }
+
+  try {
+    await insertTransaction({
+      userId: req.session.userId,
+      transactionType,
+      category,
+      amount,
+      description,
+      transactionDate
+    });
+
+    return res.redirect('/transactions');
+  } catch (error) {
+    console.error('Error adding transaction:', error);
+
+    const categories = await getCategoriesByUser(
+      req.session.userId
+    );
+
+    return res.render('add-transaction', {
+      categories,
+      error: 'Unable to add the transaction. Please try again.',
+      data: req.body
+    });
+  }
+});
 
 // Ryan - UPDATE TRANSACTION
 app.get('/transactions/:id/edit', requireUser, async (req, res) => {

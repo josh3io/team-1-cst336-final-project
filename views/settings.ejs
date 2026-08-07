@@ -1,0 +1,236 @@
+<%- include("partials/header.ejs") %>
+
+<div class="container mb-4">
+  <div class="row vh-80 align-items-center">
+
+    <div class="col-3">
+      <%- include('partials/sidenav') %>
+    </div>
+
+    <h1>Settings</h1>
+    <div class="col-9">
+      <div class="p-2">
+        <p>Manage your categories.</p>
+      </div>
+
+
+      <!-- Add Category -->
+      <div class="card shadow-sm p-4">
+
+        <h3>Add Category</h3>
+
+        <% if (error) { %>
+          <div class="alert alert-danger">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/settings/categories/add" method="POST">
+
+          <div class="mb-3">
+
+            <label
+              class="form-label"
+              for="categoryName"
+            >
+              Category Name
+            </label>
+
+            <input
+              class="form-control"
+              type="text"
+              id="categoryName"
+              name="categoryName"
+              placeholder="Example: Groceries"
+              required
+            >
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label
+              class="form-label"
+              for="categoryType"
+            >
+              Category Type
+            </label>
+
+            <select
+              class="form-select"
+              id="categoryType"
+              name="categoryType"
+              required
+            >
+
+              <option value="">
+                Select a category type
+              </option>
+
+              <option value="Income">
+                Income
+              </option>
+
+              <option value="Expense">
+                Expense
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label
+              class="form-label"
+              for="spendingLimit"
+            >
+              Spending Limit
+            </label>
+
+            <input
+              class="form-control"
+              type="number"
+              id="spendingLimit"
+              name="spendingLimit"
+              step="0.01"
+              min="0"
+              placeholder="Optional"
+            >
+
+          </div>
+
+
+          <div class="text-end">
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+            >
+              Add Category
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- Existing Categories -->
+      <div class="card shadow-sm p-4 mt-4">
+
+        <h3>Your Categories</h3>
+
+        <% if (categories.length === 0) { %>
+
+          <p class="text-muted">
+            You have not created any categories yet.
+          </p>
+
+        <% } else { %>
+
+          <table class="table table-hover align-middle">
+
+            <thead>
+
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Spending Limit</th>
+                <th class="text-end">
+                  Actions
+                </th>
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <% categories.forEach((category) => { %>
+
+                <tr>
+
+                  <td>
+                    <%= category.categoryName %>
+                  </td>
+
+
+                  <td>
+
+                    <% if (category.categoryType === "Income") { %>
+
+                      <span class="badge bg-success">
+                        Income
+                      </span>
+
+                    <% } else { %>
+
+                      <span class="badge bg-danger">
+                        Expense
+                      </span>
+
+                    <% } %>
+
+                  </td>
+
+
+                  <td>
+
+                    <% if (category.spendingLimit) { %>
+
+                      $<%= Number(category.spendingLimit).toFixed(2) %>
+
+                    <% } else { %>
+
+                      -
+
+                    <% } %>
+
+                  </td>
+
+
+                  <td class="text-end">
+
+                    <form
+                      action="/settings/categories/<%= category.categoryId %>/delete"
+                      method="POST"
+                      class="d-inline"
+                    >
+
+                      <button
+                        type="submit"
+                        class="btn btn-sm btn-outline-danger"
+                        onclick="return confirm('Are you sure you want to delete this category?')"
+                      >
+                        Delete
+                      </button>
+
+                    </form>
+
+                  </td>
+
+                </tr>
+
+              <% }); %>
+
+            </tbody>
+
+          </table>
+
+        <% } %>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
+
+</body>
+</html>
