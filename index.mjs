@@ -89,6 +89,9 @@ app.get('/dashboard', async (req,res) => {
   res.render('dashboard')
 });
 
+app.get('/monthly', async (req,res) => {
+  res.render('monthly')
+});
 
 app.listen(3000, ()=>{
   console.log("Express server running")
