@@ -375,6 +375,9 @@ app.get('/transactions/:id/edit', requireUser, async (req, res) => {
   });
 });
 
+app.get('/monthly', async (req,res) => {
+  res.render('monthly')
+});
 
 app.post('/transactions/:id/edit', requireUser, async (req, res) => {
 
