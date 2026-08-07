@@ -1,0 +1,40 @@
+<%- include("partials/header.ejs") %>
+
+<div class="container mb-4">
+  <div class="row vh-80 align-items-center">
+    <div class="col-3">
+      <%- include('partials/sidenav') %>
+    </div>
+    <div class="col-9">
+      <div class="p-2 text-center container">
+        <div class="row">
+          <div class="col col-auto">
+            <h1>Monthly Summary</h1>
+          </div>
+          <div class="col">
+            currency select
+          </div>
+        </div>
+      </div>
+      <div class="p-4 m-3 mb-0">
+        <div class="mt-3 text-center">
+          top section - month and year select
+        </div>
+      </div>
+      <div class="card shadow-sm p-4 m-3 mt-0">
+        <div class="mt-3 text-center">
+          category table
+        </div>
+      </div>
+      <div class="card shadow-sm p-4 m-3">
+        <div class="mt-3 text-center">
+          chart
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/login.js"></script>
+<%- include("partials/footer.ejs") %>
+</body>
+</html>
