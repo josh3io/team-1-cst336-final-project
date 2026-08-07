@@ -67,7 +67,7 @@ app.get('/transactionTotalsByMonth', requireUser, async (req,res) => {
     return;
   }
 
-  let transactions = await getTransactionTotalsByYearMonth(req.session.userId, req.query.year, req.query.month, req.query.group);
+  let transactions = await getTransactionTotalsByYearMonth(req.session.userId, req.query.year, req.query.month, req.query.group, req.query.type);
   res.send({transactions});
 });
 

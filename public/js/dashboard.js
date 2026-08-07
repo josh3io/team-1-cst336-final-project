@@ -1,10 +1,10 @@
-const getTransactionTotalsByMonth = async (year,month,group) => {
+const getTransactionTotalsByMonth = async (year,month,group,type) => {
   if (year == null || month == null) {
     let date = new Date();
     year = date.getYear();
     month = date.getMonth();
   }
-  let response = await fetch(`/transactionTotalsByMonth?year=${1900+year}&month=${month+1}&group=${group}`);
+  let response = await fetch(`/transactionTotalsByMonth?year=${1900+year}&month=${month+1}&group=${group}${type ? '&type='+type : ''}`);
   let data = await response.json();
   return data.transactions;
 };
@@ -29,7 +29,22 @@ const pctFromLastMonth = (current, last) => {
   return (pct >= 0 ? '+' : '') + pct + '% from last month';
 };
 
-document.addEventListener('DOMContentLoaded', async () => {
+const renderSpendingChart = (totals) => {
+  let sum = totals.reduce((acc,t) => acc + Number(t.total), 0);
+  new Chart(document.querySelector('#spendingChart'), {
+    type: 'doughnut',
+    data: {
+      labels: totals.map((t) => `${t.category} ${sum ? Math.round(Number(t.total)/sum*100) : 0}%`),
+      datasets: [{data: totals.map((t) => Number(t.total))}]
+    },
+    options: {maintainAspectRatio: false, animation: false, plugins: {legend: {position: 'right'}}}
+  });
+};
+
+// wait for load (not DOMContentLoaded) so CSS is applied before Chart.js measures the canvas
+window.addEventListener('load', async () => {
+  getTransactionTotalsByMonth(null,null,"category","Expense").then(renderSpendingChart);
+
   let thisTxProm = getTransactionTotalsByMonth(null,null,"transactionType");
   let lastTxProm = getTransactionTotalsByLastMonth("transactionType");
   Promise.all([thisTxProm,lastTxProm]).then(([thisTx,lastTx]) => {
