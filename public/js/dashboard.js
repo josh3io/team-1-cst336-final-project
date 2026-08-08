@@ -21,6 +21,17 @@ const totalsToDict = (totals) => {
   return dict;
 };
 
+const renderRecentTransactions = (transactions) => {
+  document.querySelector('#recentTransactions').innerHTML = transactions.map((t) => {
+    let income = t.transactionType == 'Income';
+    let date = new Date(t.transactionDate).toLocaleDateString('en-US', {year:'numeric', month:'short', day:'numeric'});
+    return `<div class="d-flex align-items-center border-bottom py-2">
+      <span class="flex-grow-1">${t.description || t.category}<br><span class="fs-7 text-secondary">${date}</span></span>
+      <span class="text-nowrap ${income ? 'text-success' : 'text-danger'}">${income ? '+' : '-'}$${Number(t.amount).toFixed(2)}</span>
+    </div>`;
+  }).join('');
+};
+
 const pctFromLastMonth = (current, last) => {
   if (!last) {
     return "";
@@ -44,6 +55,7 @@ const renderSpendingChart = (totals) => {
 // wait for load (not DOMContentLoaded) so CSS is applied before Chart.js measures the canvas
 window.addEventListener('load', async () => {
   getTransactionTotalsByMonth(null,null,"category","Expense").then(renderSpendingChart);
+  fetch('/recentTransactions').then((r) => r.json()).then((data) => renderRecentTransactions(data.transactions));
 
   let thisTxProm = getTransactionTotalsByMonth(null,null,"transactionType");
   let lastTxProm = getTransactionTotalsByLastMonth("transactionType");

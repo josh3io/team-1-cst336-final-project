@@ -9,6 +9,7 @@ import {
   getTransactionById,
   getTransactionsById,
   insertTransaction,
+  getRecentTransactions,
   getTransactionTotalsByYearMonth,
   updateTransaction,
   deleteTransaction,
@@ -68,6 +69,11 @@ app.get('/transactionTotalsByMonth', requireUser, async (req,res) => {
   }
 
   let transactions = await getTransactionTotalsByYearMonth(req.session.userId, req.query.year, req.query.month, req.query.group, req.query.type);
+  res.send({transactions});
+});
+
+app.get('/recentTransactions', requireUser, async (req,res) => {
+  let transactions = await getRecentTransactions(req.session.userId, req.query.limit);
   res.send({transactions});
 });
 
@@ -137,7 +143,7 @@ app.post('/login', async (req, res) => {
   });
 
   if (!user) {
-    res.render('/login', {
+    res.render('login', {
       "loginFailed": true,
       message: "",
       data: req.body
