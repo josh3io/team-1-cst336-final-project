@@ -22,15 +22,17 @@
           </div>
           <div class="container mt-4">
             <div class="row">
-              <div class="col text-start">
+              <!--div class="col text-start">
                 <input type="checkbox" name="remember" id="remember">
                 <label class="form-label" for="remember">Remember me</label>
-              </div>
+              </div-->
               <div class="col text-end">
                 <a href='/forgot'>Forgot Password?</a>
               </div>
+            </div>
+            <div class="row">
               <% if (loginFailed) { %>
-              <div class="text-danger">Error logging in. Check username and password</div>
+              <div class="col text-danger">Error logging in. Check username and password</div>
               <% } %>
             </div>
           </div>
