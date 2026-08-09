@@ -10,6 +10,7 @@ import {
   getTransactionsById,
   insertTransaction,
   getRecentTransactions,
+  getBudgetsByYearMonth,
   getTransactionTotalsByYearMonth,
   updateTransaction,
   deleteTransaction,
@@ -70,6 +71,17 @@ app.get('/transactionTotalsByMonth', requireUser, async (req,res) => {
 
   let transactions = await getTransactionTotalsByYearMonth(req.session.userId, req.query.year, req.query.month, req.query.group, req.query.type);
   res.send({transactions});
+});
+
+app.get('/budgetsByMonth', requireUser, async (req,res) => {
+  if (!req.query.year || !req.query.month) {
+    res.status(400);
+    res.send({"error": "missing year or month"});
+    return;
+  }
+
+  let budgets = await getBudgetsByYearMonth(req.session.userId, req.query.year, req.query.month);
+  res.send({budgets});
 });
 
 app.get('/recentTransactions', requireUser, async (req,res) => {
