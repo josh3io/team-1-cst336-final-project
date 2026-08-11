@@ -14,25 +14,160 @@
         <p>Manage your Budget Tracker preferences.</p>
       </div>
 
+
       <section class="settings-empty-card">
 
-        <div class="settings-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19 13.5v-3l-2-.7-.7-1.7.9-1.9-2.1-2.1-1.9.9-1.7-.7L10.5 2h-3l-.7 2-1.7.7-1.9-.9-2.1 2.1.9 1.9-.7 1.7-2 .7v3l2 .7.7 1.7-.9 1.9 2.1 2.1 1.9-.9 1.7.7.7 2h3l.7-2 1.7-.7 1.9.9 2.1-2.1-.9-1.9.7-1.7z"
-                  transform="translate(3 0) scale(.75)"></path>
-          </svg>
-        </div>
-
-        <h2>Settings are coming soon</h2>
+        <h2>Update Username</h2>
 
         <p>
-          Account and application preferences will be available here.
+          Change the username associated with your account.
         </p>
 
-        <a href="/dashboard" class="btn settings-dashboard-button">
-          Return to Dashboard
-        </a>
+        <form action="/settings/username" method="POST">
+
+          <div class="mb-3">
+            <label
+              class="form-label"
+              for="username"
+            >
+              Username
+            </label>
+
+            <input
+              class="form-control"
+              type="text"
+              id="username"
+              name="username"
+              value="<%= user.username %>"
+              required
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="btn settings-dashboard-button"
+          >
+            Update Username
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- UPDATE EMAIL -->
+      <section class="settings-empty-card mt-4">
+
+        <h2>Update Email</h2>
+
+        <p>
+          Change the email address associated with your account.
+        </p>
+
+        <form action="/settings/email" method="POST">
+
+          <div class="mb-3">
+            <label
+              class="form-label"
+              for="email"
+            >
+              Email
+            </label>
+
+            <input
+              class="form-control"
+              type="email"
+              id="email"
+              name="email"
+              value="<%= user.email %>"
+              required
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="btn settings-dashboard-button"
+          >
+            Update Email
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- UPDATE PASSWORD -->
+      <section class="settings-empty-card mt-4">
+
+        <h2>Update Password</h2>
+
+        <p>
+          Enter your current password and choose a new password.
+        </p>
+
+        <form action="/settings/password" method="POST">
+
+          <div class="mb-3">
+            <label
+              class="form-label"
+              for="currentPassword"
+            >
+              Current Password
+            </label>
+
+            <input
+              class="form-control"
+              type="password"
+              id="currentPassword"
+              name="currentPassword"
+              required
+            >
+          </div>
+
+
+          <div class="mb-3">
+            <label
+              class="form-label"
+              for="newPassword"
+            >
+              New Password
+            </label>
+
+            <input
+              class="form-control"
+              type="password"
+              id="newPassword"
+              name="newPassword"
+              required
+            >
+          </div>
+
+
+          <div class="mb-3">
+            <label
+              class="form-label"
+              for="confirmPassword"
+            >
+              Confirm New Password
+            </label>
+
+            <input
+              class="form-control"
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              required
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="btn settings-dashboard-button"
+          >
+            Update Password
+          </button>
+
+        </form>
 
       </section>
 
@@ -42,5 +177,6 @@
 </div>
 
 <%- include("partials/footer.ejs") %>
+
 </body>
 </html>

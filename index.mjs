@@ -6,6 +6,13 @@ import dotenv from 'dotenv';
 import {
   getUserByUsernameOrEmail,
   insertUser,
+
+  getUserById,
+  updateUsername,
+  updateUserEmail,
+  updateUserPassword,
+
+
   getTransactionById,
   getTransactionsById,
   insertTransaction,
@@ -62,31 +69,31 @@ app.get('/', (req, res) => {
   res.redirect('/dashboard');
 });
 
-app.get('/transactionTotalsByMonth', requireUser, async (req,res) => {
+app.get('/transactionTotalsByMonth', requireUser, async (req, res) => {
   if (!req.query.year || !req.query.month) {
     res.status(400);
-    res.send({"error": "missing year or month"});
+    res.send({ "error": "missing year or month" });
     return;
   }
 
   let transactions = await getTransactionTotalsByYearMonth(req.session.userId, req.query.year, req.query.month, req.query.group, req.query.type);
-  res.send({transactions});
+  res.send({ transactions });
 });
 
-app.get('/budgetsByMonth', requireUser, async (req,res) => {
+app.get('/budgetsByMonth', requireUser, async (req, res) => {
   if (!req.query.year || !req.query.month) {
     res.status(400);
-    res.send({"error": "missing year or month"});
+    res.send({ "error": "missing year or month" });
     return;
   }
 
   let budgets = await getBudgetsByYearMonth(req.session.userId, req.query.year, req.query.month);
-  res.send({budgets});
+  res.send({ budgets });
 });
 
-app.get('/recentTransactions', requireUser, async (req,res) => {
+app.get('/recentTransactions', requireUser, async (req, res) => {
   let transactions = await getRecentTransactions(req.session.userId, req.query.limit);
-  res.send({transactions});
+  res.send({ transactions });
 });
 
 
@@ -238,13 +245,14 @@ app.get('/settings', requireUser, async (req, res) => {
 
   try {
 
-    const categories = await getCategoriesByUser(
+    const user = await getUserById(
       req.session.userId
     );
 
     return res.render('settings', {
-      categories,
-      error: ''
+      user,
+      error: '',
+      message: ''
     });
 
   } catch (error) {
@@ -262,43 +270,27 @@ app.get('/settings', requireUser, async (req, res) => {
 
 });
 
-// Chris - Settings route POST
+// Chris - update username
 app.post(
-  '/settings/categories/add',
+  '/settings/username',
   requireUser,
   async (req, res) => {
 
     const {
-      categoryName,
-      categoryType,
-      spendingLimit
+      username
     } = req.body;
 
 
-    if (!categoryName || !categoryType) {
-
-      const categories = await getCategoriesByUser(
-        req.session.userId
-      );
-
-      return res.render('settings', {
-        categories,
-        error: 'Category name and type are required.'
-      });
-
+    if (!username) {
+      return res.redirect('/settings');
     }
 
 
     try {
 
-      await insertCategory({
+      await updateUsername({
         userId: req.session.userId,
-        categoryName,
-        categoryType,
-        spendingLimit:
-          spendingLimit === ''
-            ? null
-            : spendingLimit
+        username
       });
 
 
@@ -308,20 +300,129 @@ app.post(
     } catch (error) {
 
       console.error(
-        'Error adding category:',
+        'Error updating username:',
         error
       );
 
 
-      const categories = await getCategoriesByUser(
+      return res.redirect('/settings');
+
+    }
+
+  }
+);
+
+// Chris - update email
+app.post(
+  '/settings/email',
+  requireUser,
+  async (req, res) => {
+
+    const {
+      email
+    } = req.body;
+
+
+    if (!email) {
+      return res.redirect('/settings');
+    }
+
+
+    try {
+
+      await updateUserEmail({
+        userId: req.session.userId,
+        email
+      });
+
+
+      return res.redirect('/settings');
+
+
+    } catch (error) {
+
+      console.error(
+        'Error updating email:',
+        error
+      );
+
+
+      return res.redirect('/settings');
+
+    }
+
+  }
+);
+
+// Chris - update password
+app.post(
+  '/settings/password',
+  requireUser,
+  async (req, res) => {
+
+    const {
+      currentPassword,
+      newPassword,
+      confirmPassword
+    } = req.body;
+
+
+    if (
+      !currentPassword ||
+      !newPassword ||
+      !confirmPassword
+    ) {
+      return res.redirect('/settings');
+    }
+
+
+    if (newPassword !== confirmPassword) {
+      return res.redirect('/settings');
+    }
+
+
+    try {
+
+      const user = await getUserById(
         req.session.userId
       );
 
 
-      return res.render('settings', {
-        categories,
-        error: 'Unable to add category.'
+      const match = await bcrypt.compare(
+        currentPassword,
+        user.passwordHash
+      );
+
+
+      if (!match) {
+        return res.redirect('/settings');
+      }
+
+
+      const passwordHash = await bcrypt.hash(
+        newPassword,
+        10
+      );
+
+
+      await updateUserPassword({
+        userId: req.session.userId,
+        passwordHash
       });
+
+
+      return res.redirect('/settings');
+
+
+    } catch (error) {
+
+      console.error(
+        'Error updating password:',
+        error
+      );
+
+
+      return res.redirect('/settings');
 
     }
 
@@ -405,7 +506,7 @@ app.get('/transactions/:id/edit', requireUser, async (req, res) => {
   });
 });
 
-app.get('/monthly', requireUser, async (req,res) => {
+app.get('/monthly', requireUser, async (req, res) => {
   res.render('monthly')
 });
 
