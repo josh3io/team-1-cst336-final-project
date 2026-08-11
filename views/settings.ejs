@@ -1,14 +1,46 @@
 <%- include("partials/header.ejs") %>
 
-<div class="container mb-4">
-  <div class="row vh-80 align-items-center">
+<div class="container-fluid transaction-layout">
+  <div class="row min-vh-100">
 
-    <div class="col-3">
-      <%- include('partials/sidenav') %>
-    </div>
-    <h1>Settings</h1>
+    <aside class="col-md-3 col-lg-2 transaction-sidebar">
+      <%- include("partials/sidenav", { activePage: "settings" }) %>
+    </aside>
+
+    <main class="col-md-9 col-lg-10 transaction-main">
+
+      <div class="settings-page-header">
+        <h1>Settings</h1>
+        <p>Manage your Budget Tracker preferences.</p>
+      </div>
+
+      <section class="settings-empty-card">
+
+        <div class="settings-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19 13.5v-3l-2-.7-.7-1.7.9-1.9-2.1-2.1-1.9.9-1.7-.7L10.5 2h-3l-.7 2-1.7.7-1.9-.9-2.1 2.1.9 1.9-.7 1.7-2 .7v3l2 .7.7 1.7-.9 1.9 2.1 2.1 1.9-.9 1.7.7.7 2h3l.7-2 1.7-.7 1.9.9 2.1-2.1-.9-1.9.7-1.7z"
+                  transform="translate(3 0) scale(.75)"></path>
+          </svg>
+        </div>
+
+        <h2>Settings are coming soon</h2>
+
+        <p>
+          Account and application preferences will be available here.
+        </p>
+
+        <a href="/dashboard" class="btn settings-dashboard-button">
+          Return to Dashboard
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+</div>
 
 <%- include("partials/footer.ejs") %>
-
 </body>
 </html>

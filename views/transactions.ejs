@@ -1,151 +1,178 @@
 <%- include("partials/header.ejs") %>
 
-<div class="container mb-4">
-  <div class="row vh-80 align-items-center">
+<div class="container-fluid transaction-layout">
+  <div class="row min-vh-100">
 
-    <div class="col-3">
-      <%- include('partials/sidenav') %>
-    </div>
+    <aside class="col-md-3 col-lg-2 transaction-sidebar">
+      <%- include("partials/sidenav", { activePage: "transactions" }) %>
+    </aside>
 
-    <div class="col-9">
+    <main class="col-md-9 col-lg-10 transaction-main">
 
-      <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="transactions-page-header">
+
         <div>
           <h1>Transactions</h1>
-          <p class="mb-0">View and manage your income and expenses.</p>
+          <p>View and manage your income and expenses.</p>
         </div>
 
-        <a href="/transactions/add" class="btn btn-primary">
-          + Add Transaction
+        <a
+          href="/transactions/add"
+          class="btn add-transaction-button"
+        >
+          <span>+</span>
+          Add Transaction
         </a>
+
       </div>
 
-      <div class="card shadow-sm p-4">
+      <section class="transactions-list-card">
 
         <% if (transactions.length === 0) { %>
 
-          <div class="text-center py-5">
-            <h5>No transactions found.</h5>
+          <div class="transactions-empty">
+            <h2>No transactions found</h2>
+
             <p>Add your first transaction to get started.</p>
 
-            <a href="/transactions/add" class="btn btn-primary">
+            <a
+              href="/transactions/add"
+              class="btn add-transaction-button"
+            >
+              <span>+</span>
               Add Transaction
             </a>
           </div>
 
         <% } else { %>
 
-        <table class="table table-hover align-middle">
+          <div class="table-responsive">
 
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Description</th>
-              <th>Category</th>
-              <th>Type</th>
-              <th class="text-end">Amount</th>
-              <th class="text-center">Actions</th>
-            </tr>
-          </thead>
+            <table class="table transactions-table">
 
-          <tbody>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="text-end">Amount</th>
+                  <th class="text-center">Actions</th>
+                </tr>
+              </thead>
 
-            <% transactions.forEach((transaction) => { %>
+              <tbody>
 
-              <tr>
+                <% transactions.forEach((transaction) => { %>
 
-                <td>
-                  <%= transaction.transactionDate %>
-                </td>
+                  <tr>
 
-                <td>
-                  <%= transaction.description || "-" %>
-                </td>
+                    <td class="transaction-date">
+                      <%= new Date(
+                        transaction.transactionDate
+                      ).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                        timeZone: "UTC"
+                      }) %>
+                    </td>
 
-                <td>
-                  <%= transaction.category %>
-                </td>
+                    <td>
+                      <%= transaction.description || "-" %>
+                    </td>
 
-                <td>
+                    <td>
+                      <%= transaction.category %>
+                    </td>
 
-                  <% if(transaction.transactionType === "Income"){ %>
+                    <td>
+                      <% if (
+                        transaction.transactionType === "Income"
+                      ) { %>
 
-                    <span class="badge bg-success">
-                      Income
-                    </span>
+                        <span class="transaction-badge income-badge">
+                          Income
+                        </span>
 
-                  <% } else { %>
+                      <% } else { %>
 
-                    <span class="badge bg-danger">
-                      Expense
-                    </span>
+                        <span class="transaction-badge expense-badge">
+                          Expense
+                        </span>
 
-                  <% } %>
+                      <% } %>
+                    </td>
 
-                </td>
+                    <td class="text-end">
 
-                <td class="text-end">
+                      <% if (
+                        transaction.transactionType === "Income"
+                      ) { %>
 
-                  <% if(transaction.transactionType === "Income"){ %>
+                        <span class="transaction-amount income-amount">
+                          $<%= Number(
+                            transaction.amount
+                          ).toFixed(2) %>
+                        </span>
 
-                    <span class="text-success fw-bold">
-                      $<%= Number(transaction.amount).toFixed(2) %>
-                    </span>
+                      <% } else { %>
 
-                  <% } else { %>
+                        <span class="transaction-amount expense-amount">
+                          -$<%= Number(
+                            transaction.amount
+                          ).toFixed(2) %>
+                        </span>
 
-                    <span class="text-danger fw-bold">
-                      -$<%= Number(transaction.amount).toFixed(2) %>
-                    </span>
+                      <% } %>
 
-                  <% } %>
+                    </td>
 
-                </td>
+                    <td>
+                      <div class="transaction-actions">
 
-                <td class="text-center">
+                        <a
+                          href="/transactions/<%= transaction.transactionId %>/edit"
+                          class="btn transaction-edit-button"
+                        >
+                          Edit
+                        </a>
 
-                  <a
-                    href="/transactions/<%= transaction.transactionId %>/edit"
-                    class="btn btn-sm btn-outline-primary"
-                  >
-                    Edit
-                  </a>
+                        <form
+                          action="/transactions/<%= transaction.transactionId %>/delete"
+                          method="POST"
+                        >
+                          <button
+                            type="submit"
+                            class="btn transaction-delete-button"
+                            onclick="return confirm('Delete this transaction?')"
+                          >
+                            Delete
+                          </button>
+                        </form>
 
-                  <form
-                    action="/transactions/<%= transaction.transactionId %>/delete"
-                    method="POST"
-                    class="d-inline"
-                  >
+                      </div>
+                    </td>
 
-                    <button
-                      class="btn btn-sm btn-outline-danger"
-                      onclick="return confirm('Delete this transaction?')"
-                    >
-                      Delete
-                    </button>
+                  </tr>
 
-                  </form>
+                <% }); %>
 
-                </td>
+              </tbody>
 
-              </tr>
+            </table>
 
-            <% }) %>
-
-          </tbody>
-
-        </table>
+          </div>
 
         <% } %>
 
-      </div>
+      </section>
 
-    </div>
+    </main>
 
   </div>
 </div>
 
 <%- include("partials/footer.ejs") %>
-
 </body>
 </html>

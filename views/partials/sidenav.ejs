@@ -1,20 +1,99 @@
-<nav class="nav flex-column">
-  <a class="nav-link" href="/dashboard"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-door" viewBox="0 0 16 16">
-    <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4z"/>
-    </svg><span class="ms-2">Dashboard</span></a>
+<%
+  const currentPage =
+    typeof activePage !== "undefined"
+      ? activePage
+      : "dashboard";
+%>
 
-  <a class="nav-link" href="/transactions"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-table" viewBox="0 0 16 16">
-    <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/>
-</svg><span class="ms-2">Transactions</span></a>
+<div class="sidebar-content">
 
-<a class="nav-link" href="/categories"><span class="ms-2">Categories</span></a>
+  <a href="/dashboard" class="sidebar-brand">
+    <span class="sidebar-brand-icon">$</span>
 
-  <a class="nav-link" href="/monthly"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-table" viewBox="0 0 16 16">
-    <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/>
-</svg><span class="ms-2">Monthly Summary</span></a>
+    <span class="sidebar-brand-text">
+      Budget<br>
+      Tracker
+    </span>
+  </a>
 
-<a class="nav-link" href="/settings"><span class="ms-2">Settings</span></a>
+  <nav class="sidebar-nav">
 
-<a class="nav-link" href="/logout"><span class="ms-2">Logout</span></a>
- 
-</nav>
+    <a
+      class="sidebar-link <%= currentPage === 'dashboard' ? 'active' : '' %>"
+      href="/dashboard"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 11.5 12 4l9 7.5"></path>
+        <path d="M5.5 10v9h5v-5h3v5h5v-9"></path>
+      </svg>
+
+      <span>Dashboard</span>
+    </a>
+
+    <a
+      class="sidebar-link <%= currentPage === 'transactions' ? 'active' : '' %>"
+      href="/transactions"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5h16v14H4z"></path>
+        <path d="M4 10h16M9 5v14"></path>
+      </svg>
+
+      <span>Transactions</span>
+    </a>
+
+    <a
+      class="sidebar-link <%= currentPage === 'categories' ? 'active' : '' %>"
+      href="/categories"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 6h7v5H4z"></path>
+        <path d="M13 6h7v5h-7z"></path>
+        <path d="M4 13h7v5H4z"></path>
+        <path d="M13 13h7v5h-7z"></path>
+      </svg>
+
+      <span>Categories</span>
+    </a>
+
+    <a
+      class="sidebar-link <%= currentPage === 'monthly' ? 'active' : '' %>"
+      href="/monthly"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 3v3M19 3v3"></path>
+        <path d="M4 5h16v15H4z"></path>
+        <path d="M4 9h16"></path>
+        <path d="m8 15 2 2 5-5"></path>
+      </svg>
+
+      <span>Monthly Summary</span>
+    </a>
+
+    <a
+      class="sidebar-link <%= currentPage === 'settings' ? 'active' : '' %>"
+      href="/settings"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path
+          d="M19 13.5v-3l-2-.7-.7-1.7.9-1.9-2.1-2.1-1.9.9-1.7-.7L10.5 2h-3l-.7 2-1.7.7-1.9-.9-2.1 2.1.9 1.9-.7 1.7-2 .7v3l2 .7.7 1.7-.9 1.9 2.1 2.1 1.9-.9 1.7.7.7 2h3l.7-2 1.7-.7 1.9.9 2.1-2.1-.9-1.9.7-1.7z"
+          transform="translate(3 0) scale(.75)"
+        ></path>
+      </svg>
+
+      <span>Settings</span>
+    </a>
+
+  </nav>
+
+  <a class="sidebar-link sidebar-logout" href="/logout">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10 5H5v14h5"></path>
+      <path d="M14 8l4 4-4 4M8 12h10"></path>
+    </svg>
+
+    <span>Logout</span>
+  </a>
+
+</div>
