@@ -140,7 +140,8 @@ app.post('/register', async (req, res) => {
   if (dbResponse.id > 0) {
     res.render('login', {
       loginFailed: false,
-      "message": "Thank you for registering. please login!"
+      "message": "Thank you for registering. please login!",
+      "data": {}
     });
   } else {
     res.render('register', {

@@ -75,7 +75,7 @@ const loadMonthly = async () => {
   actualsData.transactions.forEach((t) => actuals[t.category] = Number(t.total));
 
   // budgeted categories first, then any unbudgeted spending
-  let categories = [...new Set([...Object.keys(budgets), ...Object.keys(actuals)])];
+  let categories = Object.keys({...budgets, ...actuals});
   let totalBudget = 0;
   let totalActual = 0;
   let rows = categories.map((c) => {
