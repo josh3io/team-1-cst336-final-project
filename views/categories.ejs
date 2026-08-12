@@ -90,26 +90,6 @@
               </select>
             </div>
 
-            <div class="category-field">
-              <label class="form-label" for="spendingLimit">
-                Spending Limit
-              </label>
-
-              <input
-                class="form-control"
-                type="number"
-                id="spendingLimit"
-                name="spendingLimit"
-                step="0.01"
-                min="0"
-                value="<%= editingCategory &&
-                  editingCategory.spendingLimit !== null
-                  ? editingCategory.spendingLimit
-                  : '' %>"
-                placeholder="Optional"
-              >
-            </div>
-
             <div class="category-form-actions">
 
               <% if (editingCategory) { %>
@@ -148,7 +128,6 @@
                 <tr>
                   <th>Category</th>
                   <th>Type</th>
-                  <th>Spending Limit</th>
                   <th class="text-center">Actions</th>
                 </tr>
               </thead>
@@ -158,7 +137,7 @@
                 <% if (categories.length === 0) { %>
                   <tr>
                     <td
-                      colspan="4"
+                      colspan="3"
                       class="categories-empty"
                     >
                       No categories added yet.
@@ -187,24 +166,6 @@
 
                         <span class="category-badge expense-badge">
                           Expense
-                        </span>
-
-                      <% } %>
-                    </td>
-
-                    <td>
-                      <% if (
-                        category.spendingLimit !== null
-                      ) { %>
-
-                        $<%= Number(
-                          category.spendingLimit
-                        ).toFixed(2) %>
-
-                      <% } else { %>
-
-                        <span class="no-limit">
-                          No Limit
                         </span>
 
                       <% } %>
